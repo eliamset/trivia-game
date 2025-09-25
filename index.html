@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Trivia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de Inicio -->
+        <div id="start-screen" class="screen active">
+            <h1>Welcome to Trivia</h1>
+            <p>Choose your preferences and test your knowledge.</p>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label for="player-name">Your Name:</label>
+                    <input type="text" id="player-name" class="input-field" placeholder="Player 1" maxlength="15">
+                </div>
+                <div class="setting-item">
+                    <label for="game-mode-select">Game Mode:</label>
+                    <select id="game-mode-select" class="select-dropdown">
+                        <option value="classic">Classic</option>
+                        <option value="timeAttack">Time Attack (2 min)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="category-select">Category:</label>
+                    <select id="category-select" class="select-dropdown">
+                        <option value="">Any</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty-select">Difficulty:</label>
+                    <select id="difficulty-select" class="select-dropdown">
+                        <option value="">Any</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            <button id="start-button" class="btn">Start Playing!</button>
+            <button id="highscore-nav-button" class="btn btn-secondary">View High Scores</button>
+        </div>
+
+        <!-- Pantalla de Juego -->
+        <div id="game-screen" class="screen">
+            <button id="back-to-start-button" class="btn btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+            <div id="hud">
+                <div class="hud-item">
+                    <p class="hud-prefix">High Score</p>
+                    <h1 class="hud-main-text" id="high-score">0</h1>
+                </div>
+                <div class="hud-item">
+                    <p class="hud-prefix">Score</p>
+                    <h1 class="hud-main-text" id="score">0</h1>
+                </div>
+                <div id="lives-container" class="hud-item hidden">
+                    <p class="hud-prefix">Lives</p>
+                    <div id="lives-display" class="hud-main-text">
+                        <!-- Los corazones de las vidas se generan con JS -->
+                    </div>
+                </div>
+                <div class="hud-item">
+                    <p class="hud-prefix">Game Time</p>
+                    <h1 class="hud-main-text" id="game-timer-text">--:--</h1>
+                </div>
+                <div class="hud-item">
+                    <p class="hud-prefix">Category</p>
+                    <h1 class="hud-main-text" id="category">---</h1>
+                </div>
+                 <div class="hud-item">
+                    <p class="hud-prefix">Difficulty</p>
+                    <h1 class="hud-main-text" id="difficulty">---</h1>
+                </div>
+                <div class="hud-item">
+                    <p class="hud-prefix">Time</p>
+                    <h1 class="hud-main-text" id="timer-text">15</h1>
+                </div>
+            </div>
+            <div id="question-container">
+                <div id="progress-bar">
+                    <div id="progress-bar-full"></div>
+                </div>
+                <h3 id="bonus-indicator" class="hidden">Bonus Question! Double Points</h3>
+                <h2 id="question">Here goes the question...</h2>
+                <div id="answer-buttons" class="btn-grid">
+                    <!-- Los botones de respuesta se generan con JS -->
+                </div>
+            </div>
+            <div id="lifelines">
+                <button id="lifeline-5050" class="lifeline-btn"><i class="fas fa-divide"></i> 50/50</button>
+                <button id="lifeline-audience" class="lifeline-btn"><i class="fas fa-users"></i> Audience</button> 
+                <button id="lifeline-skip" class="lifeline-btn"><i class="fas fa-forward"></i> Skip</button>
+            </div>
+        </div>
+
+        <!-- Modal de Preguntar al Público -->
+        <div id="audience-poll-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>The audience has voted...</h2>
+                <div id="poll-chart">
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla Final -->
+        <div id="end-screen" class="screen">
+            <h1>Game Over!</h1>
+            <h2 id="end-message"></h2>
+            <form id="save-score-form" class="hidden">
+                <input type="text" id="username-input" placeholder="Confirm your name" class="input-field">
+                <button type="submit" id="save-score-btn" class="btn">Save High Score</button>
+            </form>
+            <p class="high-score-text" id="end-highscore-text"></p>
+            <button id="play-again-button" class="btn">Back to Start</button>
+        </div>
+
+        <!-- Pantalla de Récords -->
+        <div id="highscore-screen" class="screen">
+            <button id="back-from-hs-button" class="btn btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+            <h1>High Scores</h1>
+            <ol id="highscore-list"></ol>
+        </div>
+    </div>
+
+    <!-- Efectos de Sonido -->
+    <audio id="correct-sound" src="correct.mp3"></audio>
+    <audio id="wrong-sound" src="wrong.mp3"></audio>
+    <audio id="end-sound" src="end.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
